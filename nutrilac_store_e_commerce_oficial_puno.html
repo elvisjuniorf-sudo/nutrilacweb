@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nutrilac Store | Pura Leche Fresca de Mañazo – Delivery en Frío en Puno</title>
+  <meta name="description" content="Tienda virtual oficial de Agroindustrias Nutrilácteos S.R.L. (Nutrilac) en Puno. Yogures naturales, quesos pasteurizados y mantequilla artesanal con Registro Sanitario DIGESA. Pide por WhatsApp y paga con Yape." />
+
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            nutriBlue: '#0F3D8A',
+            nutriGreen: '#2D8A3E',
+            nutriRed: '#D92B2B',
+            nutriCream: '#FFFDF7',
+            yapePurple: '#742384',
+            yapeTeal: '#00D4B5',
+            waGreen: '#25D366',
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(15, 61, 138, 0.12)',
+            'card': '0 12px 32px -8px rgba(15, 23, 42, 0.08)',
+            'yape': '0 14px 35px -8px rgba(116, 35, 132, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FFFDF7;
+      color: #0F172A;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Outfit', sans-serif;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+      70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+    .wa-pulse {
+      animation: pulseRing 2.5s infinite;
+    }
+    /* Custom scrollbar for cart drawer */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-nutriGreen/20 selection:text-nutriBlue overflow-x-hidden">
+
+  <!-- ==================== 1. BARRA SUPERIOR DE ANUNCIO ==================== -->
+  <div class="bg-gradient-to-r from-nutriBlue via-[#154DA8] to-nutriGreen text-white text-xs sm:text-sm py-2.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center font-medium">
+      <span class="inline-flex items-center gap-1.5">
+        <span class="bg-nutriRed text-white text-[11px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">🔥 PROMO 3x2</span>
+        <span>en Yogures y Quesos</span>
+      </span>
+      <span class="hidden sm:inline text-white/40">|</span>
+      <span class="inline-flex items-center gap-1">❄️ Delivery en Cadena de Frío (2°C a 6°C) en Puno</span>
+      <span class="hidden md:inline text-white/40">|</span>
+      <a href="https://wa.me/51921682026?text=Hola%20Nutrilac%2C%20quisiera%20hacer%20un%20pedido%20%F0%9F%A5%9B" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-bold underline decoration-yapeTeal underline-offset-2 hover:text-yapeTeal transition">
+        📱 Pide por WhatsApp +51 921 682 026
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== 2. NAVEGACIÓN FIJA (STICKY NAVBAR) ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        <!-- Logo Nutrilácteos -->
+        <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+          <div class="w-14 h-14 transition-transform duration-300 group-hover:scale-105" id="navbar-logo-slot"></div>
+          <div class="leading-tight">
+            <span class="block font-display font-black text-xl tracking-tight text-nutriBlue">NUTRILAC <span class="text-nutriGreen">STORE</span></span>
+            <span class="block text-[11px] font-semibold text-nutriRed tracking-wide uppercase">Pura Leche, Pura Delicia</span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
+          <a href="#inicio" class="hover:text-nutriBlue transition">Inicio</a>
+          <a href="#catalogo" class="hover:text-nutriBlue transition">Catálogo</a>
+          <a href="#catalogo" onclick="filterProducts('promos')" class="text-nutriRed hover:text-red-700 font-bold flex items-center gap-1 transition">
+            <span>🔥 Promos 3x2</span>
+          </a>
+          <a href="#origen" class="hover:text-nutriBlue transition">Origen Mañazo</a>
+          <a href="#mayoristas" class="hover:text-nutriBlue transition">Mayoristas B2B</a>
+          <button type="button" onclick="openModal('reclamacionesModal')" class="hover:text-nutriBlue transition">Libro de Reclamaciones</button>
+        </nav>
+
+        <!-- Actions: WhatsApp + Cart + Mobile Menu -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <a href="https://wa.me/51921682026?text=Hola%20Nutrilac%2C%20deseo%20informaci%C3%B3n%20sobre%20sus%20productos%20%F0%9F%A5%9B" target="_blank" rel="noopener"
+             class="hidden sm:inline-flex items-center gap-2 bg-waGreen hover:bg-[#1ebe5d] text-white font-bold text-sm px-4 py-2.5 rounded-full shadow-md shadow-waGreen/25 transition active:scale-95">
+            <span class="w-5 h-5 inline-flex" id="nav-wa-icon"></span>
+            <span>WhatsApp</span>
+          </a>
+
+          <!-- Cart Button -->
+          <button type="button" onclick="toggleCart(true)"
+                  class="relative inline-flex items-center gap-2 bg-nutriBlue hover:bg-[#0B2E6B] text-white font-bold text-sm px-4 py-2.5 rounded-full shadow-md shadow-nutriBlue/25 transition active:scale-95">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span class="hidden sm:inline">Carrito</span>
+            <span id="cart-badge" class="bg-nutriRed text-white text-xs font-extrabold min-w-[22px] h-[22px] px-1.5 rounded-full inline-flex items-center justify-center shadow">0</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button type="button" onclick="toggleMobileMenu()" aria-label="Abrir menú"
+                  class="lg:hidden p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100">
+        <div class="flex flex-col gap-2 text-sm font-semibold text-slate-700">
+          <a href="#inicio" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-100">Inicio</a>
+          <a href="#catalogo" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-100">Catálogo Completo</a>
+          <a href="#catalogo" onclick="filterProducts('promos'); toggleMobileMenu();" class="px-3 py-2.5 rounded-xl bg-red-50 text-nutriRed font-bold">🔥 Promos 3x2 y Combos</a>
+          <a href="#pagos" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-100">Pagos con Yape / Plin / BCP</a>
+          <a href="#origen" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-100">Origen Mañazo y Frío</a>
+          <a href="#mayoristas" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-100">Mayoristas B2B</a>
+          <button type="button" onclick="openModal('reclamacionesModal'); toggleMobileMenu();" class="text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">Libro de Reclamaciones</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 3. HERO SECTION ==================== -->
+  <section id="inicio" class="relative overflow-hidden bg-gradient-to-br from-[#F0F7FF] via-nutriCream to-[#ECFDF3] pt-10 pb-16 lg:pt-16 lg:pb-24">
+    <!-- Decorative blobs -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-nutriGreen/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-nutriBlue/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 bg-white border border-nutriGreen/30 shadow-sm rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold text-nutriGreen">
+            <span class="w-2.5 h-2.5 rounded-full bg-nutriGreen animate-pulse"></span>
+            <span>Agroindustrias Nutrilácteos S.R.L. • Más de 15 años en Puno</span>
+          </div>
+
+          <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.08] tracking-tight text-slate-900">
+            Pura leche fresca de <span class="text-nutriGreen">Mañazo</span>, con seguridad <span class="text-nutriBlue">DIGESA</span> desde <span class="inline-block bg-nutriRed text-white px-3 py-0.5 rounded-2xl shadow-md -rotate-1">S/ 5.50</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            Yogures cremosos frutados, quesos pasteurizados y mantequilla artesanal sin conservantes agresivos. Con <strong class="text-nutriBlue">precinto de seguridad intacto</strong> y entregados heladitos (2°C a 6°C) directo a tu mesa en Puno.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#catalogo"
+               class="inline-flex items-center justify-center gap-2 bg-nutriBlue hover:bg-[#0B2E6B] text-white font-bold text-base px-7 py-4 rounded-2xl shadow-lg shadow-nutriBlue/25 transition active:scale-95">
+              <span>Explorar Catálogo</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="https://wa.me/51921682026?text=Hola%20Nutrilac%2C%20quiero%20aprovechar%20la%20Promo%203x2%20%F0%9F%94%A5" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2.5 bg-waGreen hover:bg-[#1ebe5d] text-white font-bold text-base px-7 py-4 rounded-2xl shadow-lg shadow-waGreen/25 transition active:scale-95">
+              <span class="w-6 h-6 inline-flex" id="hero-wa-icon"></span>
+              <span>Pedir por WhatsApp</span>
+            </a>
+          </div>
+
+          <!-- 4 Insignias de Confianza (Neuromarketing: Reptiliano + Límbico) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+            <div class="bg-white/90 border border-slate-200/80 rounded-2xl p-3 flex items-center gap-2.5 shadow-sm">
+              <div class="w-9 h-9 rounded-xl bg-nutriBlue/10 text-nutriBlue flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <span class="text-xs font-bold text-slate-800 leading-tight">Registro Sanitario DIGESA</span>
+            </div>
+            <div class="bg-white/90 border border-slate-200/80 rounded-2xl p-3 flex items-center gap-2.5 shadow-sm">
+              <div class="w-9 h-9 rounded-xl bg-nutriRed/10 text-nutriRed flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              </div>
+              <span class="text-xs font-bold text-slate-800 leading-tight">Precinto Termoencogible</span>
+            </div>
+            <div class="bg-white/90 border border-slate-200/80 rounded-2xl p-3 flex items-center gap-2.5 shadow-sm">
+              <div class="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-6-9h12M7.5 7.5l9 9m0-9l-9 9"/></svg>
+              </div>
+              <span class="text-xs font-bold text-slate-800 leading-tight">Cadena de Frío 2°C – 6°C</span>
+            </div>
+            <div class="bg-white/90 border border-slate-200/80 rounded-2xl p-3 flex items-center gap-2.5 shadow-sm">
+              <div class="w-9 h-9 rounded-xl bg-nutriGreen/10 text-nutriGreen flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+              </div>
+              <span class="text-xs font-bold text-slate-800 leading-tight">100% Leche de Mañazo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Star Product Card -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-slate-200/70">
+            <!-- Promo Badge -->
+            <div class="absolute -top-4 -right-3 bg-gradient-to-r from-nutriRed to-rose-600 text-white font-display font-black text-sm px-4 py-2 rounded-2xl shadow-lg rotate-3">
+              🔥 PROMO 3x2: S/ 11.00
+            </div>
+
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-nutriBlue bg-blue-50 px-3 py-1 rounded-full">
+                ⭐ Producto Estrella
+              </span>
+              <div class="w-12 h-12" id="hero-logo-slot"></div>
+            </div>
+
+            <!-- SVG Yogurt Bottle Illustration -->
+            <div class="bg-gradient-to-b from-emerald-50/70 to-blue-50/50 rounded-2xl p-5 flex items-center justify-center mb-5 relative overflow-hidden">
+              <div class="animate-float w-44 h-44 flex items-center justify-center" id="hero-bottle-svg"></div>
+              <div class="absolute bottom-3 left-3 bg-white/95 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold text-nutriGreen shadow-sm border border-emerald-100">
+                ✓ Registro Sanitario DIGESA
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-display font-extrabold text-xl text-slate-900">Yogurt Tradicional 1 Litro</h3>
+                  <p class="text-xs text-slate-500">Fresa, Lúcuma, Durazno, Mango, Plátano o Natural</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="block font-display font-black text-2xl text-nutriBlue">S/ 5.50</span>
+                  <span class="text-[11px] text-nutriGreen font-bold">¡Ahorra S/ 2.30 vs. otros!</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 pt-1">
+                <button type="button" onclick="quickAddStarProduct()"
+                        class="flex-1 bg-nutriGreen hover:bg-[#237032] text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-md shadow-nutriGreen/25 transition active:scale-95">
+                  + Agregar 1L al Carrito
+                </button>
+                <button type="button" onclick="quickAddPromo3x2()"
+                        class="bg-nutriRed/10 hover:bg-nutriRed text-nutriRed hover:text-white font-bold text-sm py-3.5 px-4 rounded-xl transition active:scale-95">
+                  Llevar 3x2
+                </button>
+              </div>
+
+              <!-- Accepted Payments Mini Strip -->
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <span class="font-semibold">Pagos al instante:</span>
+                <div class="flex items-center gap-2">
+                  <span class="h-6 inline-flex items-center" id="hero-yape-mini"></span>
+                  <span class="h-6 inline-flex items-center" id="hero-plin-mini"></span>
+                  <span class="h-6 inline-flex items-center" id="hero-bcp-mini"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CATÁLOGO INTERACTIVO ==================== -->
+  <section id="catalogo" class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-nutriGreen">Catálogo Oficial 2026</span>
+          <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900 mt-1">Nuestros Derivados Lácteos</h2>
+          <p class="text-slate-600 mt-2 max-w-xl">Elige tus sabores favoritos, aprovecha las promociones 3x2 y arma tu pedido en segundos. Todos los precios incluyen IGV.</p>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap gap-2" id="filter-buttons">
+          <button type="button" data-filter="all" onclick="filterProducts('all')" class="filter-btn bg-nutriBlue text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-sm transition">
+            Todos (10)
+          </button>
+          <button type="button" data-filter="yogures" onclick="filterProducts('yogures')" class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full transition">
+            🥛 Yogures
+          </button>
+          <button type="button" data-filter="quesos" onclick="filterProducts('quesos')" class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full transition">
+            🧀 Quesos y Mantequillas
+          </button>
+          <button type="button" data-filter="promos" onclick="filterProducts('promos')" class="filter-btn bg-red-50 text-nutriRed hover:bg-red-100 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full transition">
+            🔥 Promos 3x2 y Combos
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. PAGOS DIGITALES (YAPE, PLIN, BCP) ==================== -->
+  <section id="pagos" class="py-16 lg:py-24 bg-gradient-to-b from-slate-50 to-nutriCream border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-yapePurple">Sin Comisiones Bancarias</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900 mt-1">Paga Fácil con Yape, Plin o BCP</h2>
+        <p class="text-slate-600 mt-2">Escanea nuestro código QR oficial o copia el número y envíanos tu comprobante por WhatsApp Business para despachar tu pedido en frío.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+        <!-- YAPE CARD (Highlighted) -->
+        <div class="bg-gradient-to-br from-yapePurple via-[#631B73] to-[#4A1257] text-white rounded-3xl p-7 shadow-yape flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -top-12 -right-12 w-40 h-40 bg-yapeTeal/20 rounded-full blur-2xl"></div>
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="h-11" id="section-yape-logo"></div>
+              <span class="bg-yapeTeal text-slate-900 font-extrabold text-[11px] px-3 py-1 rounded-full uppercase">Medio Principal</span>
+            </div>
+
+            <!-- Stylized Purple QR -->
+            <div class="bg-white rounded-2xl p-4 w-48 h-48 mx-auto mb-5 shadow-lg flex items-center justify-center" id="section-yape-qr"></div>
+
+            <div class="text-center space-y-1">
+              <p class="text-xs text-purple-200 uppercase tracking-wider font-semibold">Número Yape Oficial</p>
+              <p class="font-display font-black text-2xl tracking-wide">+51 921 682 026</p>
+              <p class="text-xs text-purple-200">Titular: Nutrilac Store / Agroindustrias Nutrilácteos</p>
+            </div>
+          </div>
+
+          <button type="button" onclick="copyText('921682026', 'Número de Yape copiado: 921 682 026')"
+                  class="mt-6 w-full bg-yapeTeal hover:bg-[#00bfa3] text-slate-900 font-extrabold text-sm py-3.5 px-4 rounded-xl shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>Copiar Número Yape</span>
+          </button>
+        </div>
+
+        <!-- PLIN CARD -->
+        <div class="bg-white rounded-3xl p-7 shadow-card border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="h-11" id="section-plin-logo"></div>
+              <span class="bg-cyan-50 text-cyan-700 font-bold text-xs px-3 py-1 rounded-full">Interoperable</span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-slate-900 mb-2">Transferencia Instantánea Plin</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Paga desde BBVA, Interbank o Scotiabank sin comisiones adicionales directamente a nuestra línea comercial.
+            </p>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+              <span class="block text-xs font-semibold text-slate-500 uppercase">Celular Plin</span>
+              <span class="block font-display font-black text-2xl text-slate-900 mt-1">921 682 026</span>
+            </div>
+          </div>
+
+          <button type="button" onclick="copyText('921682026', 'Número de Plin copiado: 921 682 026')"
+                  class="mt-6 w-full bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-600 hover:to-teal-600 text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>Copiar Número Plin</span>
+          </button>
+        </div>
+
+        <!-- BCP CARD -->
+        <div class="bg-white rounded-3xl p-7 shadow-card border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="h-11" id="section-bcp-logo"></div>
+              <span class="bg-blue-50 text-nutriBlue font-bold text-xs px-3 py-1 rounded-full">B2C y B2B</span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-slate-900 mb-2">Transferencia Bancaria BCP</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Ideal para pedidos familiares grandes o abastecimiento mayorista de bodegas y minimarkets en Puno.
+            </p>
+            <div class="bg-blue-50/70 border border-blue-200/70 rounded-2xl p-4 text-center">
+              <span class="block text-xs font-semibold text-nutriBlue uppercase">Código de Cuenta Interbancario (CCI)</span>
+              <span class="block font-display font-extrabold text-base sm:text-lg text-slate-900 mt-1 tracking-wider break-all">00219317088336407512</span>
+            </div>
+          </div>
+
+          <button type="button" onclick="copyText('00219317088336407512', 'CCI BCP copiado al portapapeles')"
+                  class="mt-6 w-full bg-nutriBlue hover:bg-[#0B2E6B] text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>Copiar CCI BCP</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Protocolo Antifraude Banner -->
+      <div class="mt-8 bg-white border-l-4 border-nutriBlue rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-nutriBlue/10 text-nutriBlue flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-slate-900">Protocolo de Seguridad y Validación Antifraude</h4>
+          <p class="text-sm text-slate-600 mt-0.5">
+            Para proteger tu compra, nuestro equipo realiza la <strong>validación directa en la app oficial de Yape/BCP</strong> antes de autorizar el despacho en frío. Cumplimos con la Ley de Delitos Informáticos (Ley N.° 30096).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. INOCUIDAD, ORIGEN MAÑAZO Y CADENA DE FRÍO ==================== -->
+  <section id="origen" class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-nutriGreen">Garantía del Altiplano</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900 mt-1">Inocuidad, Origen Mañazo y Cadena de Frío</h2>
+        <p class="text-slate-600 mt-2">Cuidamos cada gota de leche desde los pastizales naturales hasta el desayuno de tu familia en Puno.</p>
+      </div>
+
+      <!-- 3 Pillars -->
+      <div class="grid md:grid-cols-3 gap-7 mb-16">
+        <div class="bg-blue-50/50 border border-blue-100 rounded-3xl p-7">
+          <div class="w-14 h-14 rounded-2xl bg-nutriBlue text-white flex items-center justify-center mb-5 shadow-md">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="font-display font-extrabold text-xl text-slate-900 mb-2">Registro Sanitario DIGESA y Precinto Intacto</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            A diferencia de los lácteos informales a granel, cada botella y molde Nutrilac cuenta con <strong>Registro Sanitario oficial impreso</strong>, fecha de vencimiento clara y precinto de seguridad termoencogible.
+          </p>
+        </div>
+
+        <div class="bg-emerald-50/50 border border-emerald-100 rounded-3xl p-7">
+          <div class="w-14 h-14 rounded-2xl bg-nutriGreen text-white flex items-center justify-center mb-5 shadow-md">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+          </div>
+          <h3 class="font-display font-extrabold text-xl text-slate-900 mb-2">Comercio Justo en la Cuenca de Mañazo</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Acopiamos leche fresca cruda diariamente de <strong>más de 20 familias ganaderas de Mañazo</strong> (a solo 45 minutos de Puno), pagando precios justos y garantizando sabor 100% natural.
+          </p>
+        </div>
+
+        <div class="bg-sky-50/50 border border-sky-100 rounded-3xl p-7">
+          <div class="w-14 h-14 rounded-2xl bg-sky-600 text-white flex items-center justify-center mb-5 shadow-md">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-6-9h12M7.5 7.5l9 9m0-9l-9 9"/></svg>
+          </div>
+          <h3 class="font-display font-extrabold text-xl text-slate-900 mb-2">Cadena de Frío Certificada (2°C a 6°C)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Todo pedido urbano se embala en <strong>cajas isotérmicas con placas refrigerantes y termómetro digital</strong> para que tus yogures, quesos y mantequilla lleguen heladitos y frescos.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4-Step Purchase Flow -->
+      <div class="bg-slate-900 text-white rounded-3xl p-7 sm:p-10">
+        <h3 class="font-display font-extrabold text-2xl text-center mb-8">¿Cómo comprar en Nutrilac Store?</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white/10 rounded-2xl p-5 border border-white/10">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-nutriGreen font-display font-black text-lg mb-3">1</span>
+            <h4 class="font-display font-bold text-lg">Eliges en la web</h4>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">Selecciona tus yogures, quesos, mantequillas o promos 3x2 y agrégalos al carrito.</p>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-5 border border-white/10">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-waGreen font-display font-black text-lg mb-3">2</span>
+            <h4 class="font-display font-bold text-lg">Confirmas en WhatsApp</h4>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">Con un clic se envía tu pedido ordenado a nuestro WhatsApp Business (+51 921 682 026).</p>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-5 border border-white/10">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-yapePurple font-display font-black text-lg mb-3">3</span>
+            <h4 class="font-display font-bold text-lg">Pagas con Yape o Plin</h4>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">Realizas tu yapeo o transferencia sin comisiones y validamos tu abono al instante.</p>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-5 border border-white/10">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-500 font-display font-black text-lg mb-3">4</span>
+            <h4 class="font-display font-bold text-lg">Recibes heladito</h4>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">Despachamos en caja isotérmica (2°C–6°C) directo a tu domicilio en Puno.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. CLUB NUTRILAC & CANAL MAYORISTA B2B ==================== -->
+  <section id="mayoristas" class="py-16 lg:py-24 bg-gradient-to-b from-nutriCream to-blue-50/40 border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Club Nutrilac Card -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-nutriGreen to-[#1E6B2D] text-white rounded-3xl p-8 shadow-lg flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-white/20 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-4">🎁 Programa de Fidelización</span>
+            <h2 class="font-display font-black text-3xl leading-tight">Únete al Club Nutrilac</h2>
+            <p class="text-emerald-100 mt-3 text-sm leading-relaxed">
+              Premiamos tu preferencia por lo natural. Cada vez que realizas un pedido por nuestra web o WhatsApp Business, queda registrado automáticamente en nuestro sistema.
+            </p>
+
+            <div class="mt-6 bg-white/15 backdrop-blur rounded-2xl p-5 border border-white/20 space-y-3">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl">🏆</span>
+                <div>
+                  <p class="font-display font-bold text-lg leading-tight">Acumula 5 pedidos al mes</p>
+                  <p class="text-xs text-emerald-100">Y en tu siguiente entrega recibe <strong>GRATIS</strong>:</p>
+                </div>
+              </div>
+              <ul class="text-sm space-y-1.5 pl-2">
+                <li class="flex items-center gap-2">✓ <span>1 Mantequilla Artesanal Chica (250 g), ó</span></li>
+                <li class="flex items-center gap-2">✓ <span>1 Botella de Yogurt Deli Gourmet (1 Litro)</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <a href="https://wa.me/51921682026?text=Hola%20Nutrilac%2C%20quiero%20registrarme%20en%20el%20Club%20Nutrilac%20%F0%9F%8E%81" target="_blank" rel="noopener"
+             class="mt-6 w-full bg-white text-nutriGreen hover:bg-emerald-50 font-extrabold text-sm py-3.5 px-5 rounded-xl text-center shadow transition">
+            Quiero ser parte del Club Nutrilac
+          </a>
+        </div>
+
+        <!-- B2B Wholesale Calculator -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-8 shadow-card border border-slate-200/80">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-nutriBlue">Canal B2B • Precios de Planta</span>
+              <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900 mt-0.5">Cotizador para Bodegas y Minimarkets</h2>
+            </div>
+            <span class="bg-blue-50 text-nutriBlue text-xs font-bold px-3 py-1.5 rounded-full">Puno y Juliaca</span>
+          </div>
+
+          <p class="text-sm text-slate-600 mb-5">
+            ¿Tienes bodega, minimarket o colegio? Calcula tu pedido mayorista con <strong>precios directos de planta en Mañazo</strong> y envíalo al instante a nuestro WhatsApp Business.
+          </p>
+
+          <div class="space-y-3" id="b2b-items-list">
+            <!-- B2B rows rendered by JS -->
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-semibold text-slate-500 uppercase">Total Estimado Mayorista</span>
+              <p class="font-display font-black text-3xl text-nutriBlue" id="b2b-total">S/ 0.00</p>
+            </div>
+            <button type="button" onclick="sendB2BQuote()"
+                    class="inline-flex items-center justify-center gap-2 bg-waGreen hover:bg-[#1ebe5d] text-white font-bold text-sm px-6 py-4 rounded-xl shadow-md shadow-waGreen/25 transition active:scale-95">
+              <span>Cotizar por WhatsApp B2B</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. FOOTER COMPLETO ==================== -->
+  <footer class="bg-slate-900 text-slate-300 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+        <!-- Brand Info -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 shrink-0" id="footer-logo-slot"></div>
+            <div>
+              <span class="block font-display font-black text-xl text-white">NUTRILAC</span>
+              <span class="block text-xs text-emerald-400 font-semibold">"Pura Leche, Pura Delicia"</span>
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400">
+            <strong>Agroindustrias Nutrilácteos S.R.L.</strong><br />
+            RUC: 20447973210<br />
+            Elaboración y comercialización de derivados lácteos con Registro Sanitario DIGESA.
+          </p>
+        </div>
+
+        <!-- Planta y Horario -->
+        <div class="space-y-3 text-sm">
+          <h4 class="font-display font-bold text-white text-base">Planta y Atención</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            📍 <strong>Planta Mañazo:</strong> Carretera Panamericana, Barrio Santa Rosa, Salida a Puno, Distrito de Mañazo, Puno – Perú.
+          </p>
+          <p class="text-xs text-slate-400">
+            🕒 <strong>Horario:</strong> Lunes a Domingo de 9:00 a. m. a 6:00 p. m.
+          </p>
+          <p class="text-xs text-slate-400">
+            📱 <strong>WhatsApp Business:</strong> <a href="https://wa.me/51921682026" target="_blank" rel="noopener" class="text-waGreen font-bold hover:underline">+51 921 682 026</a>
+          </p>
+        </div>
+
+        <!-- Redes y Legal -->
+        <div class="space-y-3 text-sm">
+          <h4 class="font-display font-bold text-white text-base">Enlaces y Legal</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="https://www.tiktok.com/@nutrilac_puno" target="_blank" rel="noopener" class="hover:text-white transition">🎵 TikTok: @nutrilac_puno</a></li>
+            <li><a href="https://www.facebook.com/nutrilacpunoperu" target="_blank" rel="noopener" class="hover:text-white transition">📘 Facebook: @nutrilacpunoperu</a></li>
+            <li><button type="button" onclick="openModal('reclamacionesModal')" class="text-amber-400 hover:text-amber-300 font-semibold transition">📖 Libro de Reclamaciones Virtual (INDECOPI)</button></li>
+            <li><button type="button" onclick="openModal('privacidadModal')" class="hover:text-white transition">🔒 Política de Privacidad (Ley N.° 29733)</button></li>
+          </ul>
+        </div>
+
+        <!-- Medios de Pago -->
+        <div class="space-y-3">
+          <h4 class="font-display font-bold text-white text-base">Métodos de Pago</h4>
+          <p class="text-xs text-slate-400">Aceptamos pagos digitales sin comisiones y efectivo contra entrega en Puno.</p>
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <div class="bg-white rounded-xl px-2.5 py-1.5 h-10 flex items-center" id="footer-yape-logo"></div>
+            <div class="bg-white rounded-xl px-2.5 py-1.5 h-10 flex items-center" id="footer-plin-logo"></div>
+            <div class="bg-white rounded-xl px-2.5 py-1.5 h-10 flex items-center" id="footer-bcp-logo"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>© 2026 Agroindustrias Nutrilácteos S.R.L. (Nutrilac) – Todos los derechos reservados.</p>
+        <p>Hecho con orgullo en Puno, Perú 🇵🇪</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 8. CARRITO DESLIZABLE (DRAWER) & CHECKOUT ==================== -->
+  <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-nutriBlue text-white">
+      <div class="flex items-center gap-2.5">
+        <span class="text-xl">🛒</span>
+        <div>
+          <h3 class="font-display font-extrabold text-lg leading-tight">Tu Pedido Nutrilac</h3>
+          <p class="text-[11px] text-blue-200">Entrega en cadena de frío (2°C – 6°C)</p>
+        </div>
+      </div>
+      <button type="button" onclick="toggleCart(false)" class="p-2 rounded-xl hover:bg-white/15 transition" aria-label="Cerrar carrito">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Drawer Scrollable Body -->
+    <div class="flex-1 overflow-y-auto custom-scroll p-5 space-y-5">
+      <!-- Cart Items -->
+      <div id="cart-items-container" class="space-y-3"></div>
+
+      <!-- Empty State -->
+      <div id="cart-empty-state" class="text-center py-10 space-y-3">
+        <div class="text-5xl">🥛</div>
+        <h4 class="font-display font-bold text-slate-800 text-lg">Tu carrito está vacío</h4>
+        <p class="text-xs text-slate-500 max-w-xs mx-auto">Agrega nuestros yogures de Mañazo, quesos pasteurizados o aprovecha las promos 3x2.</p>
+        <button type="button" onclick="toggleCart(false)" class="bg-nutriBlue text-white font-bold text-xs px-5 py-2.5 rounded-full">Ver Catálogo</button>
+      </div>
+
+      <!-- Checkout Form (Visible when cart has items) -->
+      <div id="checkout-section" class="hidden space-y-5 pt-3 border-t border-slate-200">
+        <!-- Totals Summary -->
+        <div class="bg-slate-50 rounded-2xl p-4 space-y-2 border border-slate-200/80">
+          <div id="cart-savings-row" class="hidden flex items-center justify-between text-xs font-bold text-nutriGreen">
+            <span>🎉 Ahorro total en Promos:</span>
+            <span id="cart-savings">S/ 0.00</span>
+          </div>
+          <div class="flex items-center justify-between text-base font-display font-black text-slate-900">
+            <span>Total a Pagar:</span>
+            <span class="text-xl text-nutriBlue" id="cart-total">S/ 0.00</span>
+          </div>
+        </div>
+
+        <!-- Customer Delivery Details -->
+        <div class="space-y-3">
+          <h4 class="font-display font-bold text-sm text-slate-900 uppercase tracking-wide">1. Datos de Entrega</h4>
+          <input type="text" id="cust-name" placeholder="Tu nombre completo *" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-nutriBlue" />
+          <input type="tel" id="cust-phone" placeholder="Tu celular (ej. 951 234 567) *" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-nutriBlue" />
+
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="delivery-mode" value="Delivery en Frío (Puno Urbano)" checked onchange="toggleAddressField()" class="peer sr-only" />
+              <div class="text-center text-xs font-bold p-2.5 rounded-xl border border-slate-300 peer-checked:border-nutriBlue peer-checked:bg-blue-50 peer-checked:text-nutriBlue transition">
+                🛵 Delivery en Frío
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="delivery-mode" value="Recojo en Punto de Venta" onchange="toggleAddressField()" class="peer sr-only" />
+              <div class="text-center text-xs font-bold p-2.5 rounded-xl border border-slate-300 peer-checked:border-nutriBlue peer-checked:bg-blue-50 peer-checked:text-nutriBlue transition">
+                🏪 Recojo en Tienda
+              </div>
+            </label>
+          </div>
+
+          <input type="text" id="cust-address" placeholder="Dirección y referencia en Puno *" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-nutriBlue" />
+        </div>
+
+        <!-- Payment Method Selector -->
+        <div class="space-y-3">
+          <h4 class="font-display font-bold text-sm text-slate-900 uppercase tracking-wide">2. Método de Pago</h4>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="selectPayment('Yape')" id="pay-btn-Yape" class="pay-btn border-2 border-yapePurple bg-purple-50 text-yapePurple font-extrabold text-xs py-2.5 px-3 rounded-xl transition">💜 Yape (QR)</button>
+            <button type="button" onclick="selectPayment('Plin')" id="pay-btn-Plin" class="pay-btn border border-slate-300 text-slate-700 font-bold text-xs py-2.5 px-3 rounded-xl transition">🩵 Plin</button>
+            <button type="button" onclick="selectPayment('BCP')" id="pay-btn-BCP" class="pay-btn border border-slate-300 text-slate-700 font-bold text-xs py-2.5 px-3 rounded-xl transition">🏦 BCP (CCI)</button>
+            <button type="button" onclick="selectPayment('Efectivo')" id="pay-btn-Efectivo" class="pay-btn border border-slate-300 text-slate-700 font-bold text-xs py-2.5 px-3 rounded-xl transition">💵 Efectivo</button>
+          </div>
+
+          <!-- Dynamic Payment Info Box -->
+          <div id="payment-details-box" class="rounded-2xl p-4 transition-all">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Footer CTA -->
+    <div id="cart-footer" class="hidden p-4 border-t border-slate-200 bg-white space-y-2">
+      <button type="button" onclick="submitOrderWhatsApp()"
+              class="w-full bg-waGreen hover:bg-[#1ebe5d] text-white font-extrabold text-sm py-4 px-4 rounded-2xl shadow-lg shadow-waGreen/30 transition active:scale-95 flex items-center justify-center gap-2">
+        <span class="w-5 h-5 inline-flex" id="cart-wa-icon"></span>
+        <span>Enviar Pedido por WhatsApp Business</span>
+      </button>
+      <p class="text-[11px] text-center text-slate-400">Al enviar, se abrirá WhatsApp con tu pedido listo para confirmar.</p>
+    </div>
+  </aside>
+
+  <!-- ==================== MODALES (CONFIRMACIÓN, RECLAMACIONES, PRIVACIDAD) ==================== -->
+  <!-- Order Confirmation Preview Modal -->
+  <div id="orderConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-nutriGreen font-bold text-xs px-3 py-1 rounded-full">✓ Pedido Preparado</span>
+        <button type="button" onclick="closeModal('orderConfirmModal')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <h3 class="font-display font-black text-2xl text-slate-900">¡Gracias por tu pedido!</h3>
+      <p class="text-xs text-slate-600">Hemos abierto WhatsApp Business con el resumen de tu pedido. Si no se abrió automáticamente, usa el botón de abajo:</p>
+      <pre id="order-preview-text" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-xs text-slate-700 whitespace-pre-wrap max-h-52 overflow-y-auto custom-scroll font-sans"></pre>
+      <div class="flex gap-2">
+        <a id="order-wa-direct-link" href="#" target="_blank" rel="noopener" class="flex-1 bg-waGreen hover:bg-[#1ebe5d] text-white font-bold text-sm py-3 rounded-xl text-center">Abrir WhatsApp</a>
+        <button type="button" onclick="closeModal('orderConfirmModal')" class="px-4 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Libro de Reclamaciones Modal (Ley N.° 29571) -->
+  <div id="reclamacionesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <span class="text-[11px] font-extrabold text-nutriBlue uppercase">Conforme a Ley N.° 29571 – INDECOPI</span>
+          <h3 class="font-display font-black text-xl text-slate-900">Libro de Reclamaciones Virtual</h3>
+        </div>
+        <button type="button" onclick="closeModal('reclamacionesModal')" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 mb-4">Agroindustrias Nutrilácteos S.R.L. | RUC: 20447973210 | Carretera Panamericana, Barrio Santa Rosa, Mañazo, Puno.</p>
+
+      <form id="reclamo-form" onsubmit="submitReclamo(event)" class="space-y-3">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input type="text" required id="rec-nombre" placeholder="Nombres y Apellidos *" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300" />
+          <input type="text" required id="rec-dni" placeholder="DNI / CE *" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input type="tel" required id="rec-tel" placeholder="Teléfono *" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300" />
+          <select id="rec-tipo" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white">
+            <option value="Reclamo">Reclamo (Disconformidad con producto)</option>
+            <option value="Queja">Queja (Malestar en la atención)</option>
+          </select>
+        </div>
+        <textarea required id="rec-detalle" rows="3" placeholder="Detalle del reclamo o queja *" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300"></textarea>
+        <button type="submit" class="w-full bg-nutriBlue hover:bg-[#0B2E6B] text-white font-bold text-sm py-3 rounded-xl transition">Registrar Hoja de Reclamación</button>
+      </form>
+
+      <div id="reclamo-success" class="hidden mt-4 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center space-y-1">
+        <p class="font-display font-bold text-nutriGreen">✓ Hoja de Reclamación Registrada</p>
+        <p class="text-xs text-slate-700">Código de seguimiento: <strong id="reclamo-code" class="text-nutriBlue"></strong></p>
+        <p class="text-[11px] text-slate-500">Responderemos en un plazo máximo de 15 días hábiles conforme a normativa vigente.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Política de Privacidad Modal (Ley N.° 29733) -->
+  <div id="privacidadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl max-h-[85vh] overflow-y-auto custom-scroll space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-black text-xl text-slate-900">Política de Privacidad</h3>
+        <button type="button" onclick="closeModal('privacidadModal')" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        En cumplimiento de la <strong>Ley N.° 29733 (Ley de Protección de Datos Personales)</strong> y su reglamento (D.S. N.° 016-2024-JUS), <strong>Agroindustrias Nutrilácteos S.R.L. (RUC 20447973210)</strong> informa que los datos proporcionados (nombre, teléfono y dirección) serán utilizados exclusivamente para gestionar la entrega de pedidos, validación de pagos y beneficios del programa Club Nutrilac.
+      </p>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        No compartimos ni cedemos tu información a terceros. Puedes ejercer tus derechos ARCO (Acceso, Rectificación, Cancelación y Oposición) escribiendo a nuestro WhatsApp Business oficial (+51 921 682 026).
+      </p>
+      <button type="button" onclick="closeModal('privacidadModal')" class="w-full bg-nutriBlue text-white font-bold text-sm py-2.5 rounded-xl">Entendido</button>
+    </div>
+  </div>
+
+  <!-- ==================== 10. BOTÓN FLOTANTE DE WHATSAPP BUSINESS ==================== -->
+  <a href="https://wa.me/51921682026?text=Hola%20Nutrilac%2C%20quisiera%20hacer%20un%20pedido%20%F0%9F%A5%9B" target="_blank" rel="noopener"
+     class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 bg-waGreen hover:bg-[#1ebe5d] text-white font-bold text-sm pl-4 pr-5 py-3.5 rounded-full shadow-xl wa-pulse transition active:scale-95">
+    <span class="w-6 h-6 inline-flex" id="float-wa-icon"></span>
+    <span class="hidden sm:inline">¿Hacemos tu pedido?</span>
+  </a>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-full shadow-2xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <span class="text-emerald-400">✓</span>
+    <span id="toast-msg">Producto agregado</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // ==================== CUSTOM SVG LOGOS & ASSETS ====================
+    const SVG_NUTRILAC_LOGO = `
+      <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="56" fill="#D92B2B"/>
+        <circle cx="60" cy="60" r="51" fill="#FFFFFF"/>
+        <circle cx="60" cy="60" r="46" fill="#A7E3A1"/>
+        <!-- Grass -->
+        <path d="M22 86 Q40 76 60 85 Q80 76 98 86 A46 46 0 0 1 22 86 Z" fill="#2D8A3E"/>
+        <!-- Cute Cow -->
+        <ellipse cx="42" cy="40" rx="10" ry="5" transform="rotate(-25 42 40)" fill="#F5E1C8" stroke="#5C3A21" stroke-width="2"/>
+        <ellipse cx="78" cy="40" rx="10" ry="5" transform="rotate(25 78 40)" fill="#F5E1C8" stroke="#5C3A21" stroke-width="2"/>
+        <ellipse cx="60" cy="46" rx="19" ry="17" fill="#FFF7EB" stroke="#5C3A21" stroke-width="2.2"/>
+        <!-- Cow Spots -->
+        <circle cx="49" cy="41" r="5" fill="#8B5A2B" opacity="0.85"/>
+        <circle cx="72" cy="44" r="4" fill="#8B5A2B" opacity="0.85"/>
+        <!-- Eyes -->
+        <circle cx="53" cy="44" r="2.4" fill="#1E293B"/>
+        <circle cx="67" cy="44" r="2.4" fill="#1E293B"/>
+        <circle cx="53.8" cy="43.2" r="0.8" fill="#FFF"/>
+        <circle cx="67.8" cy="43.2" r="0.8" fill="#FFF"/>
+        <!-- Snout -->
+        <ellipse cx="60" cy="54" rx="12" ry="7.5" fill="#F9C5B8" stroke="#5C3A21" stroke-width="1.8"/>
+        <circle cx="56" cy="53" r="1.4" fill="#5C3A21"/>
+        <circle cx="64" cy="53" r="1.4" fill="#5C3A21"/>
+        <path d="M56 57 Q60 60 64 57" fill="none" stroke="#5C3A21" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Ribbon -->
+        <path d="M14 63 Q60 72 106 63 L103 82 Q60 91 17 82 Z" fill="#FFFFFF" stroke="#2D8A3E" stroke-width="2.5"/>
+        <path d="M16 65 Q60 74 104 65" fill="none" stroke="#D92B2B" stroke-width="2"/>
+        <text x="60" y="77" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="11.5" fill="#D92B2B" letter-spacing="0.2">NUTRILÁCTEOS</text>
+        <text x="60" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="6.4" fill="#FFFFFF">Pura Leche, Pura Delicia</text>
+      </svg>
+    `;
+
+    const SVG_WA_ICON = `
+      <svg viewBox="0 0 32 32" class="w-full h-full" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16.004 3C8.832 3 3 8.832 3 16.004c0 2.548.738 4.922 2.01 6.924L3.6 29l6.244-1.384A12.94 12.94 0 0016.004 29C23.176 29 29 23.176 29 16.004S23.176 3 16.004 3zm6.64 18.21c-.28.786-1.63 1.504-2.26 1.594-.58.084-1.314.12-2.12-.136-.49-.156-1.12-.364-1.926-.712-3.39-1.464-5.604-4.884-5.774-5.11-.17-.226-1.378-1.834-1.378-3.498 0-1.664.872-2.482 1.182-2.82.31-.338.676-.422.902-.422.226 0 .452.002.65.012.208.01.488-.08.764.582.282.676.958 2.342 1.042 2.512.084.17.14.366.028.592-.112.226-.168.366-.338.564-.17.198-.356.442-.508.592-.17.17-.346.354-.148.692.198.338.88 1.452 1.89 2.352 1.298 1.158 2.394 1.516 2.732 1.686.338.17.536.14.734-.084.198-.226.846-.986 1.072-1.324.226-.338.452-.282.762-.17.31.112 1.974.93 2.312 1.1.338.17.564.254.648.394.084.14.084.818-.196 1.604z"/>
+      </svg>
+    `;
+
+    const SVG_YAPE_LOGO = `
+      <svg viewBox="0 0 110 42" class="h-full w-auto" xmlns="http://www.w3.org/2000/svg">
+        <rect width="110" height="42" rx="10" fill="#742384"/>
+        <circle cx="24" cy="21" r="12" fill="#00D4B5"/>
+        <text x="24" y="25" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="11" fill="#742384">S/</text>
+        <text x="43" y="28" font-family="Outfit, sans-serif" font-weight="800" font-style="italic" font-size="22" fill="#FFFFFF">yape</text>
+      </svg>
+    `;
+
+    const SVG_PLIN_LOGO = `
+      <svg viewBox="0 0 96 42" class="h-full w-auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="plinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00E5C3"/>
+            <stop offset="100%" stop-color="#00A8E8"/>
+          </linearGradient>
+        </defs>
+        <rect width="96" height="42" rx="10" fill="url(#plinGrad)"/>
+        <text x="48" y="28" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="22" fill="#FFFFFF" letter-spacing="0.5">plin</text>
+      </svg>
+    `;
+
+    const SVG_BCP_LOGO = `
+      <svg viewBox="0 0 100 42" class="h-full w-auto" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100" height="42" rx="10" fill="#002A8D"/>
+        <path d="M14 14 L20 21 L14 28" fill="none" stroke="#FF7800" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="54" y="28" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="21" fill="#FFFFFF" letter-spacing="1">BCP</text>
+        <path d="M86 14 L80 21 L86 28" fill="none" stroke="#FF7800" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    `;
+
+    const SVG_YAPE_QR = `
+      <svg viewBox="0 0 160 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="160" rx="12" fill="#FFFFFF"/>
+        <!-- Corner Finders -->
+        <rect x="12" y="12" width="36" height="36" rx="4" fill="none" stroke="#742384" stroke-width="6"/>
+        <rect x="22" y="22" width="16" height="16" rx="2" fill="#742384"/>
+        <rect x="112" y="12" width="36" height="36" rx="4" fill="none" stroke="#742384" stroke-width="6"/>
+        <rect x="122" y="22" width="16" height="16" rx="2" fill="#742384"/>
+        <rect x="12" y="112" width="36" height="36" rx="4" fill="none" stroke="#742384" stroke-width="6"/>
+        <rect x="22" y="122" width="16" height="16" rx="2" fill="#742384"/>
+        <!-- QR Matrix Dots -->
+        <g fill="#742384">
+          <rect x="58" y="14" width="8" height="8"/><rect x="74" y="14" width="8" height="8"/><rect x="90" y="14" width="12" height="8"/>
+          <rect x="58" y="30" width="14" height="8"/><rect x="82" y="30" width="8" height="14"/><rect x="98" y="30" width="6" height="8"/>
+          <rect x="14" y="58" width="10" height="8"/><rect x="32" y="58" width="14" height="8"/><rect x="14" y="74" width="8" height="14"/>
+          <rect x="30" y="78" width="16" height="8"/><rect x="14" y="96" width="16" height="8"/><rect x="38" y="94" width="8" height="10"/>
+          <rect x="112" y="58" width="12" height="8"/><rect x="132" y="58" width="16" height="8"/><rect x="116" y="74" width="10" height="14"/>
+          <rect x="134" y="76" width="14" height="8"/><rect x="112" y="96" width="18" height="8"/><rect x="138" y="92" width="10" height="16"/>
+          <rect x="58" y="112" width="10" height="10"/><rect x="76" y="114" width="14" height="8"/><rect x="98" y="112" width="8" height="16"/>
+          <rect x="58" y="130" width="16" height="16"/><rect x="82" y="130" width="10" height="16"/><rect x="100" y="136" width="16" height="10"/>
+          <rect x="122" y="118" width="12" height="12"/><rect x="138" y="134" width="10" height="12"/>
+        </g>
+        <!-- Center Yape Badge -->
+        <rect x="56" y="56" width="48" height="48" rx="12" fill="#742384" stroke="#FFFFFF" stroke-width="4"/>
+        <circle cx="80" cy="72" r="8" fill="#00D4B5"/>
+        <text x="80" y="75" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="8" fill="#742384">S/</text>
+        <text x="80" y="92" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-style="italic" font-size="13" fill="#FFFFFF">yape</text>
+      </svg>
+    `;
+
+    // ==================== PRODUCT SVG ILLUSTRATIONS ====================
+    function getProductSVG(type) {
+      if (type === 'yogurt-trad') {
+        return `<svg viewBox="0 0 140 150" class="w-36 h-36 drop-shadow-md">
+          <rect x="52" y="10" width="36" height="14" rx="4" fill="#D92B2B"/>
+          <rect x="50" y="22" width="40" height="6" rx="2" fill="#0F3D8A"/>
+          <path d="M52 28 L42 52 L42 132 Q42 142 52 142 L88 142 Q98 142 98 132 L98 52 L88 28 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+          <rect x="44" y="64" width="52" height="54" rx="6" fill="#FEE2E2"/>
+          <rect x="44" y="64" width="52" height="16" rx="4" fill="#D92B2B"/>
+          <text x="70" y="75" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="9" fill="#FFF">NUTRILAC</text>
+          <circle cx="70" cy="98" r="11" fill="#F43F5E"/>
+          <path d="M66 87 Q70 82 74 87" fill="none" stroke="#2D8A3E" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="70" y="132" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="10" fill="#0F3D8A">1 LITRO</text>
+        </svg>`;
+      }
+      if (type === 'yogurt-deli') {
+        return `<svg viewBox="0 0 140 150" class="w-36 h-36 drop-shadow-md">
+          <rect x="50" y="10" width="40" height="14" rx="4" fill="#0F3D8A"/>
+          <rect x="48" y="22" width="44" height="6" rx="2" fill="#F59E0B"/>
+          <path d="M50 28 L38 54 L38 132 Q38 142 48 142 L92 142 Q102 142 102 132 L102 54 L90 28 Z" fill="#FFFDF7" stroke="#CBD5E1" stroke-width="2"/>
+          <rect x="40" y="62" width="60" height="58" rx="6" fill="#FEF3C7"/>
+          <rect x="40" y="62" width="60" height="18" rx="4" fill="#0F3D8A"/>
+          <text x="70" y="74" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="9.5" fill="#FDE047">DELI GOURMET</text>
+          <circle cx="62" cy="98" r="9" fill="#F59E0B"/>
+          <circle cx="78" cy="100" r="8" fill="#FB923C"/>
+          <text x="70" y="133" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="10" fill="#2D8A3E">FRUTA TROCEADA</text>
+        </svg>`;
+      }
+      if (type === 'queso') {
+        return `<svg viewBox="0 0 150 130" class="w-36 h-36 drop-shadow-md">
+          <ellipse cx="75" cy="92" rx="56" ry="22" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+          <path d="M19 64 L19 92 A56 22 0 0 0 131 92 L131 64 Z" fill="#FCD34D" stroke="#D97706" stroke-width="2"/>
+          <ellipse cx="75" cy="64" rx="56" ry="22" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <circle cx="55" cy="62" r="5" fill="#F59E0B" opacity="0.45"/>
+          <circle cx="92" cy="68" r="6" fill="#F59E0B" opacity="0.45"/>
+          <circle cx="74" cy="54" r="3.5" fill="#F59E0B" opacity="0.45"/>
+          <rect x="45" y="74" width="60" height="20" rx="6" fill="#0F3D8A"/>
+          <text x="75" y="88" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="9" fill="#FFF">PASTEURIZADO</text>
+        </svg>`;
+      }
+      if (type === 'mantequilla') {
+        return `<svg viewBox="0 0 150 130" class="w-36 h-36 drop-shadow-md">
+          <rect x="24" y="54" width="102" height="52" rx="12" fill="#FEF08A" stroke="#CA8A04" stroke-width="2"/>
+          <rect x="20" y="42" width="110" height="18" rx="7" fill="#2D8A3E"/>
+          <text x="75" y="54" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="9.5" fill="#FFF">MANTEQUILLA</text>
+          <path d="M48 80 Q75 66 102 80 Q75 94 48 80 Z" fill="#FACC15"/>
+          <text x="75" y="99" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="9" fill="#854D0E">100% CREMA PURA</text>
+        </svg>`;
+      }
+      if (type === 'promo-yogurt') {
+        return `<svg viewBox="0 0 160 140" class="w-40 h-36 drop-shadow-md">
+          <!-- 3 bottles -->
+          <g transform="translate(-26, 6) scale(0.78)"><rect x="52" y="10" width="36" height="14" rx="4" fill="#D92B2B"/><path d="M52 28 L42 52 L42 132 Q42 142 52 142 L88 142 Q98 142 98 132 L98 52 L88 28 Z" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="2"/></g>
+          <g transform="translate(56, 6) scale(0.78)"><rect x="52" y="10" width="36" height="14" rx="4" fill="#F59E0B"/><path d="M52 28 L42 52 L42 132 Q42 142 52 142 L88 142 Q98 142 98 132 L98 52 L88 28 Z" fill="#FEFCE8" stroke="#FDE047" stroke-width="2"/></g>
+          <g transform="translate(15, 0) scale(0.85)"><rect x="52" y="10" width="36" height="14" rx="4" fill="#2D8A3E"/><path d="M52 28 L42 52 L42 132 Q42 142 52 142 L88 142 Q98 142 98 132 L98 52 L88 28 Z" fill="#FFFFFF" stroke="#0F3D8A" stroke-width="2.5"/></g>
+          <rect x="44" y="74" width="72" height="30" rx="10" fill="#D92B2B"/>
+          <text x="80" y="94" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="16" fill="#FFF">3 x 2</text>
+        </svg>`;
+      }
+      if (type === 'promo-queso') {
+        return `<svg viewBox="0 0 160 140" class="w-40 h-36 drop-shadow-md">
+          <rect x="22" y="54" width="52" height="40" rx="8" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+          <rect x="86" y="54" width="52" height="40" rx="8" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+          <rect x="52" y="34" width="56" height="44" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+          <rect x="44" y="82" width="72" height="30" rx="10" fill="#D92B2B"/>
+          <text x="80" y="102" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="15" fill="#FFF">3 Kg x 2</text>
+        </svg>`;
+      }
+      // Combo
+      return `<svg viewBox="0 0 160 140" class="w-40 h-36 drop-shadow-md">
+        <g transform="translate(-14, 0) scale(0.82)"><rect x="52" y="10" width="36" height="14" rx="4" fill="#D92B2B"/><path d="M52 28 L42 52 L42 132 Q42 142 52 142 L88 142 Q98 142 98 132 L98 52 L88 28 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/></g>
+        <g transform="translate(22, 4) scale(0.82)"><rect x="52" y="10" width="36" height="14" rx="4" fill="#0F3D8A"/><path d="M52 28 L42 52 L42 132 Q42 142 52 142 L88 142 Q98 142 98 132 L98 52 L88 28 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/></g>
+        <ellipse cx="114" cy="96" rx="28" ry="18" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+        <rect x="34" y="98" width="92" height="24" rx="8" fill="#2D8A3E"/>
+        <text x="80" y="114" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="11" fill="#FFF">COMBO FAMILIAR</text>
+      </svg>`;
+    }
+
+    // ==================== CATALOG DATA ====================
+    const PRODUCTS = [
+      {
+        id: 'yog-trad',
+        name: 'Yogurt Tradicional 1L',
+        category: 'yogures',
+        price: 5.50,
+        oldPrice: null,
+        badge: 'Más Vendido',
+        badgeColor: 'bg-nutriGreen text-white',
+        desc: 'Pura leche fresca de Mañazo, textura cremosa y cultivos lácteos vivos.',
+        flavors: ['Fresa', 'Lúcuma', 'Durazno', 'Mango', 'Plátano', 'Natural (Sin azúcar)'],
+        svg: 'yogurt-trad'
+      },
+      {
+        id: 'yog-deli',
+        name: 'Yogurt Deli 1L (Gourmet)',
+        category: 'yogures',
+        price: 11.00,
+        oldPrice: null,
+        badge: 'Gourmet',
+        badgeColor: 'bg-nutriBlue text-white',
+        desc: 'Más denso y cremoso, con mayor concentración de fruta troceada natural.',
+        flavors: ['Fresa troceada', 'Durazno', 'Mango', 'Lúcuma'],
+        svg: 'yogurt-deli'
+      },
+      {
+        id: 'queso-1kg',
+        name: 'Queso Pasteurizado 1 Kg',
+        category: 'quesos',
+        price: 30.00,
+        oldPrice: null,
+        badge: 'Inocuidad DIGESA',
+        badgeColor: 'bg-amber-500 text-white',
+        desc: 'Leche entera pasteurizada, textura firme, salado homogéneo y alto en proteína.',
+        flavors: null,
+        svg: 'queso'
+      },
+      {
+        id: 'mant-250',
+        name: 'Mantequilla Artesanal Chica (250 g)',
+        category: 'quesos',
+        price: 12.00,
+        oldPrice: null,
+        badge: 'Artesanal',
+        badgeColor: 'bg-yellow-500 text-slate-900',
+        desc: 'Pura crema de leche batida artesanalmente, sin colorantes ni conservantes.',
+        flavors: null,
+        svg: 'mantequilla'
+      },
+      {
+        id: 'mant-500',
+        name: 'Mantequilla Grande Familiar (500 g)',
+        category: 'quesos',
+        price: 22.00,
+        oldPrice: null,
+        badge: 'Formato Familiar',
+        badgeColor: 'bg-yellow-500 text-slate-900',
+        desc: 'Ideal para el desayuno hogareño y repostería natural con sabor del campo.',
+        flavors: null,
+        svg: 'mantequilla'
+      },
+      {
+        id: 'promo-3x2-trad',
+        name: 'PROMO 3x2 Yogurt Tradicional 1L',
+        category: 'promos',
+        price: 11.00,
+        oldPrice: 16.50,
+        badge: 'AHORRA S/ 5.50',
+        badgeColor: 'bg-nutriRed text-white',
+        desc: '¡Llevas 3 litros y pagas solo 2! Combina tus sabores favoritos para la semana.',
+        flavors: ['Surtido (Fresa, Lúcuma, Durazno)', '3x Fresa', '3x Lúcuma', '3x Durazno', '3x Mango', '3x Natural'],
+        svg: 'promo-yogurt'
+      },
+      {
+        id: 'promo-3x2-deli',
+        name: 'PROMO 3x2 Yogurt Deli 1L',
+        category: 'promos',
+        price: 22.00,
+        oldPrice: 33.00,
+        badge: 'AHORRA S/ 11.00',
+        badgeColor: 'bg-nutriRed text-white',
+        desc: 'Llevas 3 botellas de Yogurt Deli Gourmet con fruta troceada y pagas solo 2.',
+        flavors: ['Surtido Gourmet', '3x Fresa troceada', '3x Durazno', '3x Mango', '3x Lúcuma'],
+        svg: 'promo-yogurt'
+      },
+      {
+        id: 'promo-3x2-queso',
+        name: 'PROMO 3x2 Queso Pasteurizado (3 Kg)',
+        category: 'promos',
+        price: 60.00,
+        oldPrice: 90.00,
+        badge: 'AHORRA S/ 30.00',
+        badgeColor: 'bg-nutriRed text-white',
+        desc: 'Llevas 3 kilos de Queso Pasteurizado fresco de Mañazo pagando solo 2 kilos.',
+        flavors: null,
+        svg: 'promo-queso'
+      },
+      {
+        id: 'combo-cereal',
+        name: 'Combo Mañanero con Cereal Andino',
+        category: 'promos',
+        price: 13.00,
+        oldPrice: 15.00,
+        badge: 'Desayuno Ideal',
+        badgeColor: 'bg-nutriGreen text-white',
+        desc: '2 Yogures Tradicionales 1L + 1 Pote de Cereal Andino (quinua/kiwicha pop).',
+        flavors: ['Fresa + Lúcuma', 'Fresa + Durazno', 'Mango + Plátano', '2x Fresa'],
+        svg: 'combo'
+      },
+      {
+        id: 'combo-familiar',
+        name: 'Combo Desayuno Familiar',
+        category: 'promos',
+        price: 41.00,
+        oldPrice: 45.00,
+        badge: 'Ahorro Familiar',
+        badgeColor: 'bg-nutriBlue text-white',
+        desc: '2 Yogures Tradicionales 1L + 1 Queso Pasteurizado de 1 Kg recién salido de planta.',
+        flavors: ['Fresa + Lúcuma', 'Fresa + Durazno', 'Mango + Natural'],
+        svg: 'combo'
+      }
+    ];
+
+    // B2B Plant Prices
+    const B2B_PRODUCTS = [
+      { id: 'b2b-trad', name: 'Yogurt Tradicional 1L (Planta)', price: 4.00, unit: 'Litro', qty: 0 },
+      { id: 'b2b-deli', name: 'Yogurt Deli 1L (Planta)', price: 9.00, unit: 'Litro', qty: 0 },
+      { id: 'b2b-queso', name: 'Queso Pasteurizado 1 Kg (Planta)', price: 27.00, unit: 'Kg', qty: 0 },
+      { id: 'b2b-mant250', name: 'Mantequilla Chica 250g (Planta)', price: 10.00, unit: 'Unid.', qty: 0 },
+      { id: 'b2b-mant500', name: 'Mantequilla Grande 500g (Planta)', price: 20.00, unit: 'Unid.', qty: 0 }
+    ];
+
+    // ==================== APP STATE ====================
+    let cart = [];
+    let currentFilter = 'all';
+    let selectedPayment = 'Yape';
+
+    // ==================== INITIALIZATION ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Inject SVG Logos
+      document.getElementById('navbar-logo-slot').innerHTML = SVG_NUTRILAC_LOGO;
+      document.getElementById('hero-logo-slot').innerHTML = SVG_NUTRILAC_LOGO;
+      document.getElementById('footer-logo-slot').innerHTML = SVG_NUTRILAC_LOGO;
+
+      document.getElementById('nav-wa-icon').innerHTML = SVG_WA_ICON;
+      document.getElementById('hero-wa-icon').innerHTML = SVG_WA_ICON;
+      document.getElementById('cart-wa-icon').innerHTML = SVG_WA_ICON;
+      document.getElementById('float-wa-icon').innerHTML = SVG_WA_ICON;
+
+      document.getElementById('hero-yape-mini').innerHTML = SVG_YAPE_LOGO;
+      document.getElementById('hero-plin-mini').innerHTML = SVG_PLIN_LOGO;
+      document.getElementById('hero-bcp-mini').innerHTML = SVG_BCP_LOGO;
+
+      document.getElementById('section-yape-logo').innerHTML = SVG_YAPE_LOGO;
+      document.getElementById('section-yape-qr').innerHTML = SVG_YAPE_QR;
+      document.getElementById('section-plin-logo').innerHTML = SVG_PLIN_LOGO;
+      document.getElementById('section-bcp-logo').innerHTML = SVG_BCP_LOGO;
+
+      document.getElementById('footer-yape-logo').innerHTML = SVG_YAPE_LOGO;
+      document.getElementById('footer-plin-logo').innerHTML = SVG_PLIN_LOGO;
+      document.getElementById('footer-bcp-logo').innerHTML = SVG_BCP_LOGO;
+
+      document.getElementById('hero-bottle-svg').innerHTML = getProductSVG('yogurt-trad');
+
+      renderProducts();
+      renderB2B();
+      renderCart();
+      selectPayment('Yape');
+    });
+
+    // ==================== RENDER CATALOG ====================
+    function filterProducts(cat) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === cat;
+        if (isActive) {
+          btn.className = 'filter-btn bg-nutriBlue text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-sm transition';
+        } else if (btn.dataset.filter === 'promos') {
+          btn.className = 'filter-btn bg-red-50 text-nutriRed hover:bg-red-100 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full transition';
+        } else {
+          btn.className = 'filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full transition';
+        }
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const list = currentFilter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === currentFilter);
+
+      grid.innerHTML = list.map(p => `
+        <article class="bg-white rounded-3xl border border-slate-200/80 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col overflow-hidden group">
+          <!-- Visual Top -->
+          <div class="relative bg-gradient-to-b from-slate-50 to-nutriCream p-5 flex items-center justify-center h-48">
+            <span class="absolute top-3.5 left-3.5 ${p.badgeColor} text-[11px] font-extrabold px-3 py-1 rounded-full shadow-sm">
+              ${p.badge}
+            </span>
+            <span class="absolute bottom-2.5 right-3 text-[10px] font-bold text-nutriBlue bg-white/90 border border-blue-100 px-2.5 py-0.5 rounded-full">
+              ✓ Reg. Sanitario DIGESA
+            </span>
+            <div class="transition-transform duration-300 group-hover:scale-105">
+              ${getProductSVG(p.svg)}
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-display font-extrabold text-lg text-slate-900 leading-snug">${p.name}</h3>
+              <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${p.desc}</p>
+            </div>
+
+            <div class="space-y-3">
+              ${p.flavors ? `
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Elige el sabor:</label>
+                  <select id="flavor-${p.id}" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-nutriBlue">
+                    ${p.flavors.map(f => `<option value="${f}">${f}</option>`).join('')}
+                  </select>
+                </div>
+              ` : ''}
+
+              <div class="flex items-center justify-between pt-1">
+                <div>
+                  ${p.oldPrice ? `<span class="block text-xs text-slate-400 line-through">Antes S/ ${p.oldPrice.toFixed(2)}</span>` : ''}
+                  <span class="font-display font-black text-2xl text-nutriBlue">S/ ${p.price.toFixed(2)}</span>
+                </div>
+
+                <!-- Qty selector -->
+                <div class="flex items-center bg-slate-100 rounded-xl p-1">
+                  <button type="button" onclick="changeCardQty('${p.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-slate-700 font-bold shadow-sm hover:bg-slate-50">-</button>
+                  <span id="qty-${p.id}" class="w-8 text-center text-sm font-extrabold text-slate-800">1</span>
+                  <button type="button" onclick="changeCardQty('${p.id}', 1)" class="w-7 h-7 rounded-lg bg-white text-slate-700 font-bold shadow-sm hover:bg-slate-50">+</button>
+                </div>
+              </div>
+
+              <button type="button" onclick="addToCart('${p.id}')"
+                      class="w-full bg-nutriGreen hover:bg-[#237032] text-white font-bold text-sm py-3 px-4 rounded-xl shadow-md shadow-nutriGreen/20 transition active:scale-95 flex items-center justify-center gap-2">
+                <span>+ Agregar al Carrito</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function changeCardQty(id, delta) {
+      const el = document.getElementById(`qty-${id}`);
+      let val = parseInt(el.textContent, 10) + delta;
+      if (val < 1) val = 1;
+      el.textContent = val;
+    }
+
+    // ==================== CART LOGIC ====================
+    function addToCart(productId, customQty = null, customFlavor = null) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const qtyEl = document.getElementById(`qty-${productId}`);
+      const qty = customQty !== null ? customQty : (qtyEl ? parseInt(qtyEl.textContent, 10) : 1);
+      const flavorEl = document.getElementById(`flavor-${productId}`);
+      const flavor = customFlavor !== null ? customFlavor : (flavorEl ? flavorEl.value : null);
+
+      const cartKey = flavor ? `${productId}__${flavor}` : productId;
+      const existing = cart.find(item => item.key === cartKey);
+
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({
+          key: cartKey,
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          oldPrice: product.oldPrice,
+          flavor: flavor,
+          qty: qty
+        });
+      }
+
+      if (qtyEl) qtyEl.textContent = '1';
+      renderCart();
+      showToast(`Agregado: ${qty}x ${product.name}${flavor ? ' (' + flavor + ')' : ''}`);
+    }
+
+    function quickAddStarProduct() {
+      addToCart('yog-trad', 1, 'Fresa');
+    }
+
+    function quickAddPromo3x2() {
+      addToCart('promo-3x2-trad', 1, 'Surtido (Fresa, Lúcuma, Durazno)');
+      toggleCart(true);
+    }
+
+    function updateCartQty(key, delta) {
+      const item = cart.find(i => i.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.key !== key);
+      }
+      renderCart();
+    }
+
+    function removeFromCart(key) {
+      cart = cart.filter(i => i.key !== key);
+      renderCart();
+    }
+
+    function getCartTotals() {
+      let total = 0;
+      let savings = 0;
+      let count = 0;
+      cart.forEach(item => {
+        total += item.price * item.qty;
+        count += item.qty;
+        if (item.oldPrice) {
+          savings += (item.oldPrice - item.price) * item.qty;
+        }
+      });
+      return { total, savings, count };
+    }
+
+    function renderCart() {
+      const { total, savings, count } = getCartTotals();
+      document.getElementById('cart-badge').textContent = count;
+
+      const itemsContainer = document.getElementById('cart-items-container');
+      const emptyState = document.getElementById('cart-empty-state');
+      const checkoutSec = document.getElementById('checkout-section');
+      const footer = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        checkoutSec.classList.add('hidden');
+        footer.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      checkoutSec.classList.remove('hidden');
+      footer.classList.remove('hidden');
+
+      itemsContainer.innerHTML = cart.map(item => `
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h5 class="font-display font-bold text-sm text-slate-900 truncate">${item.name}</h5>
+            ${item.flavor ? `<span class="inline-block text-[11px] font-semibold text-nutriGreen bg-emerald-50 px-2 py-0.5 rounded-md mt-0.5">${item.flavor}</span>` : ''}
+            <p class="text-xs font-extrabold text-nutriBlue mt-1">S/ ${(item.price * item.qty).toFixed(2)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="updateCartQty('${item.key}', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-slate-700">-</button>
+            <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
+            <button type="button" onclick="updateCartQty('${item.key}', 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-slate-700">+</button>
+            <button type="button" onclick="removeFromCart('${item.key}')" class="ml-1 text-slate-400 hover:text-nutriRed p-1" title="Eliminar">✕</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('cart-total').textContent = `S/ ${total.toFixed(2)}`;
+      const savingsRow = document.getElementById('cart-savings-row');
+      if (savings > 0) {
+        savingsRow.classList.remove('hidden');
+        document.getElementById('cart-savings').textContent = `S/ ${savings.toFixed(2)}`;
+      } else {
+        savingsRow.classList.add('hidden');
+      }
+
+      // Refresh payment box with exact amount
+      renderPaymentDetails();
+    }
+
+    function selectPayment(method) {
+      selectedPayment = method;
+      ['Yape', 'Plin', 'BCP', 'Efectivo'].forEach(m => {
+        const btn = document.getElementById(`pay-btn-${m}`);
+        if (!btn) return;
+        if (m === method) {
+          btn.className = m === 'Yape'
+            ? 'pay-btn border-2 border-yapePurple bg-purple-50 text-yapePurple font-extrabold text-xs py-2.5 px-3 rounded-xl transition'
+            : 'pay-btn border-2 border-nutriBlue bg-blue-50 text-nutriBlue font-extrabold text-xs py-2.5 px-3 rounded-xl transition';
+        } else {
+          btn.className = 'pay-btn border border-slate-300 text-slate-700 font-bold text-xs py-2.5 px-3 rounded-xl transition';
+        }
+      });
+      renderPaymentDetails();
+    }
+
+    function renderPaymentDetails() {
+      const box = document.getElementById('payment-details-box');
+      if (!box) return;
+      const { total } = getCartTotals();
+
+      if (selectedPayment === 'Yape') {
+        box.className = 'rounded-2xl p-4 bg-gradient-to-br from-yapePurple to-[#4A1257] text-white space-y-3 shadow-yape';
+        box.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-yapeTeal uppercase">Monto exacto a Yapear</span>
+            <span class="font-display font-black text-2xl">S/ ${total.toFixed(2)}</span>
+          </div>
+          <div class="flex items-center gap-3 bg-white/10 rounded-xl p-2.5">
+            <div class="w-20 h-20 bg-white rounded-lg p-1 shrink-0">${SVG_YAPE_QR}</div>
+            <div class="text-xs space-y-1.5">
+              <p class="font-bold text-sm">921 682 026</p>
+              <p class="text-purple-200 text-[11px]">Nutrilac Store – Puno</p>
+              <button type="button" onclick="copyText('921682026', 'Número Yape copiado: 921 682 026')" class="bg-yapeTeal text-slate-900 font-extrabold text-[11px] px-3 py-1.5 rounded-lg">Copiar número</button>
+            </div>
+          </div>
+        `;
+      } else if (selectedPayment === 'Plin') {
+        box.className = 'rounded-2xl p-4 bg-cyan-50 border border-cyan-200 text-slate-800 space-y-2';
+        box.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-cyan-800">Plineo al número:</span>
+            <span class="font-display font-black text-lg text-cyan-900">921 682 026</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span>Monto: <strong>S/ ${total.toFixed(2)}</strong></span>
+            <button type="button" onclick="copyText('921682026', 'Número Plin copiado')" class="bg-cyan-600 text-white font-bold px-3 py-1 rounded-lg">Copiar</button>
+          </div>
+        `;
+      } else if (selectedPayment === 'BCP') {
+        box.className = 'rounded-2xl p-4 bg-blue-50 border border-blue-200 text-slate-800 space-y-2';
+        box.innerHTML = `
+          <p class="text-xs font-bold text-nutriBlue">Transferencia BCP (CCI):</p>
+          <p class="font-display font-extrabold text-sm tracking-wider break-all">00219317088336407512</p>
+          <div class="flex items-center justify-between text-xs pt-1">
+            <span>Monto: <strong>S/ ${total.toFixed(2)}</strong></span>
+            <button type="button" onclick="copyText('00219317088336407512', 'CCI BCP copiado')" class="bg-nutriBlue text-white font-bold px-3 py-1 rounded-lg">Copiar CCI</button>
+          </div>
+        `;
+      } else {
+        box.className = 'rounded-2xl p-4 bg-emerald-50 border border-emerald-200 text-slate-800 text-xs space-y-1';
+        box.innerHTML = `
+          <p class="font-bold text-nutriGreen">💵 Pago en Efectivo contra entrega</p>
+          <p>Pagarás <strong>S/ ${total.toFixed(2)}</strong> directamente al repartidor al recibir tus productos en frío.</p>
+        `;
+      }
+    }
+
+    function toggleAddressField() {
+      const mode = document.querySelector('input[name="delivery-mode"]:checked').value;
+      const addr = document.getElementById('cust-address');
+      if (mode.includes('Recojo')) {
+        addr.placeholder = 'Punto de recojo / Hora aproximada (Opcional)';
+      } else {
+        addr.placeholder = 'Dirección y referencia en Puno *';
+      }
+    }
+
+    function submitOrderWhatsApp() {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const mode = document.querySelector('input[name="delivery-mode"]:checked').value;
+      const address = document.getElementById('cust-address').value.trim();
+
+      if (!name || !phone) {
+        showToast('Por favor ingresa tu nombre y celular');
+        return;
+      }
+      if (mode.includes('Delivery') && !address) {
+        showToast('Por favor ingresa tu dirección en Puno');
+        return;
+      }
+
+      const { total, savings } = getCartTotals();
+      let msg = `🥛 *NUEVO PEDIDO - NUTRILAC STORE*\n`;
+      msg += `────────────────────\n`;
+      cart.forEach(item => {
+        msg += `• ${item.qty}x ${item.name}${item.flavor ? ' (' + item.flavor + ')' : ''} — S/ ${(item.price * item.qty).toFixed(2)}\n`;
+      });
+      msg += `────────────────────\n`;
+      if (savings > 0) msg += `🎉 *Ahorro en Promos:* S/ ${savings.toFixed(2)}\n`;
+      msg += `💰 *TOTAL A PAGAR: S/ ${total.toFixed(2)}*\n\n`;
+      msg += `👤 *Cliente:* ${name}\n`;
+      msg += `📱 *Celular:* ${phone}\n`;
+      msg += `🚚 *Modalidad:* ${mode}\n`;
+      if (address) msg += `📍 *Dirección:* ${address}\n`;
+      msg += `💳 *Método de Pago:* ${selectedPayment}\n\n`;
+      msg += `¡Hola Nutrilac! Envío mi pedido para confirmar stock y despacho en frío ❄️`;
+
+      const waUrl = `https://wa.me/51921682026?text=${encodeURIComponent(msg)}`;
+      document.getElementById('order-preview-text').textContent = msg;
+      document.getElementById('order-wa-direct-link').href = waUrl;
+
+      toggleCart(false);
+      openModal('orderConfirmModal');
+      window.open(waUrl, '_blank', 'noopener');
+    }
+
+    // ==================== B2B WHOLESALE LOGIC ====================
+    function renderB2B() {
+      const container = document.getElementById('b2b-items-list');
+      container.innerHTML = B2B_PRODUCTS.map((item, idx) => `
+        <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200/80 rounded-2xl px-4 py-3">
+          <div>
+            <p class="font-display font-bold text-sm text-slate-900">${item.name}</p>
+            <p class="text-xs text-nutriGreen font-bold">S/ ${item.price.toFixed(2)} / ${item.unit}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="updateB2BQty(${idx}, -5)" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold hover:bg-slate-100">-5</button>
+            <span id="b2b-qty-${idx}" class="w-8 text-center font-display font-black text-sm text-nutriBlue">${item.qty}</span>
+            <button type="button" onclick="updateB2BQty(${idx}, 5)" class="px-2 py-1 rounded-lg bg-nutriBlue text-white text-xs font-bold hover:bg-[#0B2E6B]">+5</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateB2BQty(idx, delta) {
+      B2B_PRODUCTS[idx].qty = Math.max(0, B2B_PRODUCTS[idx].qty + delta);
+      document.getElementById(`b2b-qty-${idx}`).textContent = B2B_PRODUCTS[idx].qty;
+      const total = B2B_PRODUCTS.reduce((acc, item) => acc + item.price * item.qty, 0);
+      document.getElementById('b2b-total').textContent = `S/ ${total.toFixed(2)}`;
+    }
+
+    function sendB2BQuote() {
+      const selected = B2B_PRODUCTS.filter(i => i.qty > 0);
+      if (selected.length === 0) {
+        showToast('Agrega cantidades con el botón +5 para cotizar');
+        return;
+      }
+      const total = selected.reduce((acc, item) => acc + item.price * item.qty, 0);
+      let msg = `🏪 *COTIZACIÓN MAYORISTA B2B - NUTRILAC*\n`;
+      msg += `────────────────────\n`;
+      selected.forEach(i => {
+        msg += `• ${i.qty} ${i.unit} x ${i.name} — S/ ${(i.price * i.qty).toFixed(2)}\n`;
+      });
+      msg += `────────────────────\n`;
+      msg += `💰 *TOTAL ESTIMADO PLANTA: S/ ${total.toFixed(2)}*\n\n`;
+      msg += `Hola Nutrilac, solicito abastecimiento mayorista para mi negocio en Puno.`;
+      window.open(`https://wa.me/51921682026?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+
+    // ==================== UI HELPERS ====================
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const overlay = document.getElementById('cart-overlay');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function submitReclamo(e) {
+      e.preventDefault();
+      const code = 'REC-2026-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('reclamo-code').textContent = code;
+      document.getElementById('reclamo-form').classList.add('hidden');
+      document.getElementById('reclamo-success').classList.remove('hidden');
+      showToast('Reclamo registrado: ' + code);
+    }
+
+    function copyText(text, successMsg) {
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Copia manual: ' + text);
+      }
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
